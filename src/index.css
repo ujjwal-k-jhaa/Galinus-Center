@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-display: "Instrument Serif", Georgia, serif;
+  --font-arabic: "Cairo", ui-sans-serif, system-ui, sans-serif;
+
+  /* Exact Restria palette tokens */
+  --color-petrol: #0e4a51;
+  --color-petrol-dark: #0d3b42;
+  --color-petrol-light: #0f5c63;
+  --color-petrol-mid: #2e7e7e;
+  --color-lime-accent: #c6f432;
+  --color-lime-hover: #d4f75f;
+  --color-mint-bg: #eef7f6;
+  --color-ink: #0b2a33;
+  --color-muted: #5b6f73;
+  --color-subtle: #8a9a9c;
+  --color-line: #d5dddb;
+  --color-line-mint: #bcd9d5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: #0b2a33;
+    background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  html[lang="ar"],
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  section[id],
+  div[id="location"] {
+    scroll-margin-top: 5rem;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #0e4a51;
+  }
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+html[lang="ar"] .font-serif-italic,
+html[dir="rtl"] .font-serif-italic {
+  font-family: var(--font-arabic);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+/* Header entrance animation */
+@keyframes header-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-header-drop {
+  animation: header-drop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animated nav link underline (RTL/LTR aware) */
+.nav-link-animated {
+  position: relative;
+}
+
+.nav-link-animated::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #c6f432;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir="rtl"] .nav-link-animated::after {
+  transform-origin: right center;
+}
+
+.nav-link-animated:hover::after,
+.nav-link-animated[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Scroll progress hairline inside header */
+.header-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+html[dir="rtl"] .header-progress-bar {
+  transform-origin: right center;
+}
+
+/* Signature Restria horizontal Word Ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+html[dir="rtl"] .animate-ticker {
+  animation-direction: reverse;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Hero staggered arrival (GPU-only transform + opacity) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-1 {
+  animation: hero-fade-up 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-2 {
+  animation: hero-fade-up 650ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-3 {
+  animation: hero-fade-up 650ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-4 {
+  animation: hero-fade-up 700ms 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle continuous ken-burns drift on hero backdrop */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-photo {
+  animation: hero-ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll reveal classes controlled by Reveal component */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Modal / panel / step swap entrance */
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-surface-enter {
+  animation: surface-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modal-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-enter {
+  animation: modal-backdrop-enter 220ms ease-out both;
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-sheet-enter {
+  animation: sheet-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth CSS grid accordion transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease-out;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Safe area helper for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-header-drop,
+  .animate-surface-enter,
+  .animate-backdrop-enter,
+  .animate-sheet-enter,
+  .animate-ticker,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-hero-photo {
+    animation: none !important;
+  }
+
+  .nav-link-animated::after {
+    transition: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

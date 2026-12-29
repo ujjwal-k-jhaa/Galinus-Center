@@ -1,0 +1,6 @@
+{
+  "name": "Galinus Center for Physiotherapy & Rehabilitation",
+  "description": "Bilingual Arabic/English website with one-tap WhatsApp and callback booking for Galinus Center for Physiotherapy & Rehabilitation in Muhaisnah 2, Dubai, UAE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
